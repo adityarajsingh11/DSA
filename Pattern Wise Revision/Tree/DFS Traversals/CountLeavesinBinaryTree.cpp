@@ -1,0 +1,63 @@
+/* A binary tree node has data, pointer to left child
+   and a pointer to right child
+struct Node
+{
+    int data;
+    Node* left;
+    Node* right;
+}; */
+
+// Class Solution
+class Solution {
+  public:
+     void total(Node* root,int &count){
+         if(root == NULL)
+         return;
+         
+         if(!root->left && !root->right){
+             count++;
+         }
+         
+         total(root->left,count);
+         total(root->right,count);
+     }
+    // Function to count the number of leaf nodes in a binary tree.
+    int countLeaves(Node* root) {
+        // write code here
+        int count = 0;
+        total(root,count);
+        return count;
+    }
+};
+
+
+
+
+
+---------------------------------------------------------------------
+// User function Template for C++
+
+/* A binary tree node has data, pointer to left child
+   and a pointer to right child
+struct Node
+{
+    int data;
+    Node* left;
+    Node* right;
+}; */
+
+// Class Solution
+class Solution {
+  public:
+    // Function to count the number of leaf nodes in a binary tree.
+    int countLeaves(Node* root) {
+        // write code here
+        if(root==NULL)
+        return 0;
+        
+        if(!root->left && !root->right)
+        return 1;
+        
+        return(countLeaves(root->left)+countLeaves(root->right));
+    }
+};
