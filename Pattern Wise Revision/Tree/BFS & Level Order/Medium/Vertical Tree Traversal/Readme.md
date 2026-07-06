@@ -131,224 +131,9 @@ Return Answer
 ```
 
 ---
+# Dry Run 
 
-# Step 1 : Find Column Range
-
-Function
-
-```cpp
-find(root,0,l,r);
-```
-
-Purpose
-
-```text
-Find
-
-Minimum Column
-
-Maximum Column
-```
-
-Initially
-
-```text
-l = 0
-
-r = 0
-```
-
-Example
-
-```text
-        1
-      /   \
-     2     3
-    /
-   4
-```
-
-Columns
-
-```text
-4 -> -2
-
-2 -> -1
-
-1 -> 0
-
-3 -> +1
-```
-
-After DFS
-
-```text
-l = -2
-
-r = +1
-```
-
-## Why Find l and r?
-
-Because vector cannot have negative index.
-
-We need to know
-
-```text
-How many
-
-Negative Columns
-
-Positive Columns
-```
-
-before creating arrays.
-
-
-
-# Step 2 : Create Arrays
-
-Positive Columns
-
-```cpp
-vector<vector<int>> positive(r+1);
-```
-
-Example
-
-```text
-positive
-
-0
-
-1
-
-2
-
-3
-```
-
-Negative Columns
-
-```cpp
-vector<vector<int>> negative(abs(l)+1);
-```
-
-Example
-
-```text
-negative
-
-0
-
-1
-
-2
-```
-
-Notice
-
-```text
-Column -2
-
-↓
-
-negative[2]
-```
-
-because vectors cannot use negative indices.
-
-
-
-# Step 3 : BFS Traversal
-
-Queues
-
-```cpp
-queue<Node*> q;
-
-queue<int> index;
-```
-
-One queue stores
-
-```text
-Node
-```
-
-Second queue stores
-
-```text
-Column Number
-```
-
-Initially
-
-```text
-q
-
-1
-```
-
-```text
-index
-
-0
-```
-
-
-
-# Step 4 : Store According to Column
-
-If
-
-```cpp
-pos >= 0
-```
-
-Store inside
-
-```cpp
-positive[pos]
-```
-
-Otherwise
-
-```cpp
-negative[abs(pos)]
-```
-
-Example
-
-```text
-Column -2
-
-↓
-
-negative[2]
-
-↓
-
-[4]
-```
-
-```text
-Column 0
-
-↓
-
-positive[0]
-
-↓
-
-[1,5,6]
-```
-
----
-
-# BFS Dry Run
-
-Tree
+## Input Tree
 
 ```text
         1
@@ -358,32 +143,248 @@ Tree
    4   5 6   7
 ```
 
----
+
+
+# Step 1 : find()
+
+Call
+
+```cpp
+find(root,0,l,r);
+```
 
 Initially
 
 ```text
+l = 0
+r = 0
+```
+
+
+## Visit 1
+
+```text
+Node = 1
+
+Column = 0
+```
+
+```text
+l = min(0,0)=0
+
+r = max(0,0)=0
+```
+
+Go Left
+
+
+## Visit 2
+
+```text
+Column = -1
+```
+
+```text
+l = -1
+
+r = 0
+```
+
+Go Left
+
+
+## Visit 4
+
+```text
+Column = -2
+```
+
+```text
+l = -2
+
+r = 0
+```
+
+Return
+
+Go Right of 2
+
+
+## Visit 5
+
+```text
+Column = 0
+```
+
+```text
+l = -2
+
+r = 0
+```
+
+Return
+
+Go Right of Root
+
+
+## Visit 3
+
+```text
+Column = +1
+```
+
+```text
+l = -2
+
+r = 1
+```
+
+Go Left
+
+
+## Visit 6
+
+```text
+Column = 0
+```
+
+```text
+l = -2
+
+r = 1
+```
+
+Return
+
+Go Right
+
+
+## Visit 7
+
+```text
+Column = +2
+```
+
+```text
+l = -2
+
+r = 2
+```
+
+Done.
+
+
+Final
+
+```text
+l = -2
+
+r = 2
+```
+
+
+
+# Step 2 : Create Arrays
+
+Positive
+
+```cpp
+vector<vector<int>> positive(3);
+```
+
+Memory
+
+```text
+positive
+
+0 -> []
+
+1 -> []
+
+2 -> []
+```
+
+
+
+Negative
+
+```cpp
+vector<vector<int>> negative(3);
+```
+
+Memory
+
+```text
+negative
+
+0 -> []
+
+1 -> []
+
+2 -> []
+```
+
+Remember
+
+```text
+negative[2]
+
+means
+
+Column -2
+```
+
+
+
+# Step 3 : BFS
+
+Initially
+
 Queue
 
-1
+```text
+q
 
-Column
+1
+```
+
+Columns
+
+```text
+index
 
 0
 ```
 
 
-Visit 1
+
+## Iteration 1
+
+Pop
 
 ```text
-positive[0]
+Node = 1
 
-↓
-
-1
+Column = 0
 ```
 
-Push
+Store
+
+```cpp
+positive[0].push_back(1);
+```
+
+Positive
+
+```text
+0 -> [1]
+
+1 -> []
+
+2 -> []
+```
+
+Push Left
 
 ```text
 2
@@ -391,7 +392,7 @@ Push
 Column -1
 ```
 
-Push
+Push Right
 
 ```text
 3
@@ -399,16 +400,50 @@ Push
 Column +1
 ```
 
-
-
-Visit 2
+Queues
 
 ```text
-negative[1]
-
-↓
+q
 
 2
+
+3
+```
+
+Columns
+
+```text
+-1
+
+1
+```
+
+
+
+## Iteration 2
+
+Pop
+
+```text
+Node = 2
+
+Column = -1
+```
+
+Store
+
+```cpp
+negative[1].push_back(2);
+```
+
+Negative
+
+```text
+0 -> []
+
+1 -> [2]
+
+2 -> []
 ```
 
 Push
@@ -427,15 +462,52 @@ Push
 Column 0
 ```
 
-
-Visit 3
+Queues
 
 ```text
-positive[1]
-
-↓
-
 3
+
+4
+
+5
+```
+
+Columns
+
+```text
+1
+
+-2
+
+0
+```
+
+
+
+## Iteration 3
+
+Pop
+
+```text
+Node = 3
+
+Column = 1
+```
+
+Store
+
+```cpp
+positive[1].push_back(3);
+```
+
+Positive
+
+```text
+0 -> [1]
+
+1 -> [3]
+
+2 -> []
 ```
 
 Push
@@ -451,75 +523,150 @@ Push
 ```text
 7
 
-Column +2
+Column 2
+```
+
+Queues
+
+```text
+4
+
+5
+
+6
+
+7
+```
+
+Columns
+
+```text
+-2
+
+0
+
+0
+
+2
 ```
 
 
-Visit Remaining Nodes
 
-Finally
+## Iteration 4
+
+Pop
+
+```text
+Node = 4
+
+Column = -2
+```
+
+Store
+
+```cpp
+negative[2].push_back(4);
+```
 
 Negative
 
 ```text
-negative[2]
+0 -> []
 
-↓
+1 -> [2]
 
-4
+2 -> [4]
+```
 
-negative[1]
 
-↓
+## Iteration 5
 
-2
+Pop
+
+```text
+Node = 5
+
+Column = 0
+```
+
+Store
+
+```cpp
+positive[0].push_back(5);
 ```
 
 Positive
 
 ```text
-positive[0]
+0 -> [1 5]
 
-↓
+1 -> [3]
 
-1 5 6
-
-positive[1]
-
-↓
-
-3
-
-positive[2]
-
-↓
-
-7
+2 -> []
 ```
 
-# Step 5 : Merge Arrays
 
-#### Negative
 
-Traverse **Backwards**
+## Iteration 6
 
-```cpp
-for(int i=negative.size()-1;i>0;i--)
-```
-
-Reason
+Pop
 
 ```text
-Need
+Node = 6
 
--2
-
-↓
-
--1
+Column = 0
 ```
 
-Example
+Store
+
+```cpp
+positive[0].push_back(6);
+```
+
+Positive
+
+```text
+0 -> [1 5 6]
+
+1 -> [3]
+
+2 -> []
+```
+
+
+## Iteration 7
+
+Pop
+
+```text
+Node = 7
+
+Column = 2
+```
+
+Store
+
+```cpp
+positive[2].push_back(7);
+```
+
+Positive
+
+```text
+0 -> [1 5 6]
+
+1 -> [3]
+
+2 -> [7]
+```
+
+Queue Empty.
+
+
+
+## Arrays After BFS
+
+Negative
 
 ```text
 negative
@@ -531,41 +678,106 @@ negative
 2 -> [4]
 ```
 
-Output
+Positive
 
 ```text
-[4]
+positive
 
-↓
+0 -> [1 5 6]
 
-[2]
+1 -> [3]
+
+2 -> [7]
 ```
 
+# Step 4 : Merge Negative
 
-### Positive
-
-Traverse Normally
+Loop
 
 ```cpp
-for(int i=0;i<positive.size();i++)
+for(int i=2;i>0;i--)
 ```
 
-Output
+
+## i = 2
+
+```cpp
+ans.push_back(negative[2]);
+```
+
+Answer
 
 ```text
-[1,5,6]
-
-↓
-
-[3]
-
-↓
-
-[7]
+[
+ [4]
+]
 ```
 
 
-### Final Answer
+
+## i = 1
+
+```cpp
+ans.push_back(negative[1]);
+```
+
+Answer
+
+```text
+[
+ [4],
+ [2]
+]
+```
+
+
+
+# Step 5 : Merge Positive
+
+## i = 0
+
+```cpp
+ans.push_back(positive[0]);
+```
+
+Answer
+
+```text
+[
+ [4],
+ [2],
+ [1,5,6]
+]
+```
+
+
+
+## i = 1
+
+```cpp
+ans.push_back(positive[1]);
+```
+
+Answer
+
+```text
+[
+ [4],
+ [2],
+ [1,5,6],
+ [3]
+]
+```
+
+
+
+## i = 2
+
+```cpp
+ans.push_back(positive[2]);
+```
+
+Answer
 
 ```text
 [
@@ -576,6 +788,113 @@ Output
  [7]
 ]
 ```
+
+
+## Final Output
+
+```text
+[
+ [4],
+ [2],
+ [1,5,6],
+ [3],
+ [7]
+]
+```
+
+---
+
+# Complete Visualization
+
+```text
+
+
+Find Column Range
+
+l = -2
+
+r = 2
+
+-----------------------------------
+
+Negative
+
+0 -> []
+
+1 -> []
+
+2 -> []
+
+Positive
+
+0 -> []
+
+1 -> []
+
+2 -> []
+
+-----------------------------------
+
+After BFS
+
+Negative
+
+0 -> []
+
+1 -> [2]
+
+2 -> [4]
+
+Positive
+
+0 -> [1,5,6]
+
+1 -> [3]
+
+2 -> [7]
+
+-----------------------------------
+
+Merge
+
+negative[2]
+↓
+
+[4]
+
+negative[1]
+↓
+
+[2]
+
+positive[0]
+↓
+
+[1,5,6]
+
+positive[1]
+↓
+
+[3]
+
+positive[2]
+↓
+
+[7]
+
+-----------------------------------
+
+Answer
+
+[
+ [4],
+ [2],
+ [1,5,6],
+ [3],
+ [7]
+]
+```
+
 
 ---
 
