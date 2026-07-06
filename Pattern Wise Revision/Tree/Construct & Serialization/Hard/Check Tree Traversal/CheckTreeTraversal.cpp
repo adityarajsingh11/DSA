@@ -104,18 +104,3 @@ public:
         return true;
     }
 };
-
-
-method:
-
-1. preorder + inorder se tree banao
-2. us tree ka postorder nikalo
-3. compare karo given postorder se
-
-Agar same:
-
-same tree
-
-warna:
-
-different tree
