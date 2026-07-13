@@ -336,3 +336,9 @@ O(N)
 ```
 
 because `substr()` creates a new string.
+
+
+---
+---
+# Optimized Approach Using Leetcode 28 
+## This is solved using KMP so solution in KMP Algorithm
