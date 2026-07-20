@@ -57,7 +57,7 @@ This converts the problem into **Range Searching**.
 
 ---
 
-# 🎯 Danger Zone Concept (Most Important)
+# 🎯 Danger Zone Concept
 
 Suppose
 
@@ -465,7 +465,7 @@ Reject.
 
 ---
 
-# Binary Search Code (Without `lower_bound()`)
+# Binary Search Code
 
 ```cpp
 class Solution {
