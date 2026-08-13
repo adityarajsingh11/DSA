@@ -1,13 +1,13 @@
 # 📝 LeetCode 450 — Delete Node in a BST
 
-### 🔗 GFG Equivalent — Delete a Node from BST
+## 🔗 GFG Equivalent — Delete a Node from BST
 
 [GFG — Delete a Node from BST](https://www.geeksforgeeks.org/problems/delete-a-node-from-bst/1?utm_source=chatgpt.com)
 
 > **GFG “Delete a Node from BST” and LeetCode 450 “Delete Node in a BST” are essentially the same problem.**
 > In both, we have to delete a given value from a BST while maintaining the BST property.
 
-### 🔗 LeetCode 450
+## 🔗 LeetCode 450
 
 [LeetCode 450 — Delete Node in a BST](https://leetcode.com/problems/delete-node-in-a-bst/?utm_source=chatgpt.com)
 
