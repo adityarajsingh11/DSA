@@ -2,6 +2,9 @@
 
 [LeetCode 108 – Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/?utm_source=chatgpt.com)
 
+[GFG– Array to BST](https://www.geeksforgeeks.org/problems/array-to-bst4443/1?page=1&difficulty%5B%5D=0&category%5B%5D=Binary%2520Search%2520Tree&sortBy)
+
+
 ---
 
 # Problem Statement
