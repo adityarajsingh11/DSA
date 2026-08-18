@@ -2,10 +2,15 @@
 
 # 📝 Leetcode 1305 -  All Elements in Two Binary Search Trees
 
-### 🔗 Question Link
+### Leetcode Link
 
-**LeetCode:** [1305. All Elements in Two Binary Search Trees](https://leetcode.com/problems/all-elements-in-two-binary-search-trees/?utm_source=chatgpt.com)
+[1305. All Elements in Two Binary Search Trees](https://leetcode.com/problems/all-elements-in-two-binary-search-trees/?utm_source=chatgpt.com)
 
+#### GFG Link 
+
+[Merge two BST 's](https://www.geeksforgeeks.org/problems/merge-two-bst-s/1)
+
+### Both Questions are same.
 ---
 
 #  Problem Statement
