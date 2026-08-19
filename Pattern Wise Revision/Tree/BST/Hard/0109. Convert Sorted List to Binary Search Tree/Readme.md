@@ -2,9 +2,9 @@
 
 ### 🔗 LeetCode 109
 
-[LeetCode 109 — Convert Sorted List to Binary Search Tree](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/)
+[LeetCode 109 — Convert Sorted List to Binary Search Tree](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/) (Medium)
 
-[GFG — Sorted Linked List to BST](https://www.geeksforgeeks.org/problems/sorted-list-to-bst/1)
+[GFG — Sorted Linked List to BST](https://www.geeksforgeeks.org/problems/sorted-list-to-bst/1) (Hard)
 
 ---
 
