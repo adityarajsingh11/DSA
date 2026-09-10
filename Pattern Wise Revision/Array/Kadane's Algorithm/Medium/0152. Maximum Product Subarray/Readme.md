@@ -4,6 +4,12 @@
 
 [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/)
 
+
+### 🔗 GFG 
+
+[Maximum Product Subarray ](https://www.geeksforgeeks.org/problems/maximum-product-subarray3604/1?utm_source=chatgpt.com)
+
+
 ---
 
 # Problem Statement
