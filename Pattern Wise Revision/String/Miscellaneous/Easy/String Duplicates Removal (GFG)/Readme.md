@@ -2,7 +2,7 @@
 
 ### GFG Link
 
-[Remove duplicates from a string](https://www.geeksforgeeks.org/problems/remove-duplicates/1)
+[Remove duplicates from a string](https://www.geeksforgeeks.org/problems/remove-all-duplicates-from-a-given-string4321/1)
 
 ---
 
