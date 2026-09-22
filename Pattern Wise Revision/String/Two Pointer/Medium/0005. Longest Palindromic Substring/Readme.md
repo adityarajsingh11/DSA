@@ -6,7 +6,7 @@
 
 ### GFG Link
 
-No exact GFG practice equivalent verified for the same problem.
+[Longest Palindromic Substring](https://www.geeksforgeeks.org/problems/longest-palindrome-in-a-string1956/1)
 
 ---
 
