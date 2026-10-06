@@ -6,7 +6,7 @@
 
 ### GFG Link
 
-[Remove Consecutive Duplicate Pairs from String](https://www.geeksforgeeks.org/dsa/remove-all-duplicate-adjacent-characters-from-a-string-using-stack/)
+[Remove Consecutive Duplicate Pairs from String](https://www.geeksforgeeks.org/problems/geeks-and-the-string--170645/1)
 
 ---
 
