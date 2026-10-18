@@ -1,6 +1,12 @@
 # 📝 LeetCode 1901 — Find a Peak Element II
 
+#### Leetcode Link
 [1901. Find a Peak Element II](https://leetcode.com/problems/find-a-peak-element-ii/)
+
+
+#### GFG Link
+[Find the Peak Element in a 2D Matrix](https://www.geeksforgeeks.org/problems/find-the-peak-element-in-a-2d-matrix/1). 
+
 
 ## Problem Statement
 
