@@ -626,3 +626,91 @@ O(log n + log m)
 ```
 
 We do not create a separate 1D array, so the auxiliary space remains `O(1)`.
+
+
+---
+---
+---
+
+
+**LeetCode 74 mein columns automatically sorted hote hain.** Chalo mathematically samajhte hain.
+
+### Given Conditions
+
+1. Har row sorted hai.
+2. Har row ka first element, previous row ke last element se bada hai.
+
+Example:
+
+```cpp
+[
+    [ 1,  3,  5,  7],
+    [10, 11, 16, 20],
+    [23, 30, 34, 60]
+]
+```
+
+### Columns automatically sorted kyun hain?
+
+Suppose hum kisi bhi column `j` ko consider karte hain.
+
+Humein pata hai:
+
+```text
+Previous row ka last element < Next row ka first element
+```
+
+Mathematically:
+
+```text
+matrix[i][n-1] < matrix[i+1][0]
+```
+
+Aur kyunki har row sorted hai:
+
+```text
+matrix[i][j] <= matrix[i][n-1]
+```
+
+Similarly, next row sorted hai:
+
+```text
+matrix[i+1][0] <= matrix[i+1][j]
+```
+
+In teeno ko combine karne par:
+
+```text
+matrix[i][j]
+    <= matrix[i][n-1]
+    < matrix[i+1][0]
+    <= matrix[i+1][j]
+```
+
+Therefore:
+
+```text
+matrix[i][j] < matrix[i+1][j]
+```
+
+**Hence, har column bhi strictly increasing hoga!** ✅
+
+### Toh kya Staircase Search LeetCode 74 mein work karega?
+
+**Haan!** Staircase Search LeetCode 74 mein bhi work karega, kyunki uski conditions rows aur columns dono ko sorted guarantee karti hain.
+
+Lekin complexity compare karo:
+
+| Approach                          | Time Complexity |
+| --------------------------------- | --------------- |
+| Binary Search on flattened matrix | `O(log(m × n))` |
+| Staircase Search                  | `O(m + n)`      |
+
+Yahan `m` = rows aur `n` = columns.
+
+### Interview mein kya use karna chahiye?
+
+* **LeetCode 74:** Flattened Binary Search — `O(log(m × n))`, jo faster hai.
+* **LeetCode 240:** Staircase Search — `O(m + n)`, kyunki matrix ko flattened sorted array nahi maan sakte.
+
+**Yaad rakhna:** LeetCode 74 mein staircase search invalid nahi hai. Bas flattened binary search zyada efficient hai. 💯
