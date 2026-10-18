@@ -66,6 +66,8 @@ P3: [20, 15] → 35
 
 But assigning `[5, 30]` to one painter while skipping the board `10` is invalid.
 
+---
+
 ## Approach : Binary Search on Answer
 
 Instead of trying every possible allocation, we binary-search the **maximum time allowed per painter**.
@@ -107,6 +109,8 @@ Search space = [30, 80]
 * The answer cannot be less than the longest board because a board cannot be split.
 * The answer cannot exceed the sum of all boards because one painter can paint every board.
 
+---
+
 ### How does `ispossible()` work?
 
 This helper function checks whether all boards can be painted using at most `k` painters when each painter is allowed at most `mid` units of work.
@@ -145,6 +149,8 @@ Assign the board to a new painter.
 If the required number of painters exceeds `k`, the current `mid` is not feasible.
 
 **Important:** If `units[i] > mid`, the board itself exceeds the allowed time, so the allocation is impossible.
+
+---
 
 ### How does binary search work?
 
@@ -377,6 +383,8 @@ Feasible:     N   N   N   N   N   Y   Y   Y ...
 
 Binary search finds the **first feasible value**.
 
+---
+
 ## Time and Space Complexity
 
 Let `n` be the number of boards and `S` be the sum of all board lengths.
@@ -389,3 +397,8 @@ Let `n` be the number of boards and `S` be the sum of all board lengths.
 **Auxiliary Space Complexity: `O(1)`**
 
 Only a fixed number of variables are used; no additional array or data structure is required.
+
+
+---
+
+### *Note* : Same logic as Book Allocation Problem
