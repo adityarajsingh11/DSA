@@ -25,6 +25,8 @@ public:
     }
 };
 
+---
+
 // Method 2: Using two variables to keep track of the largest and second largest digits
 
 class Solution {

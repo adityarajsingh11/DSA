@@ -81,13 +81,13 @@ So we need to somehow **store height + corresponding name together**.
 
 There are two approaches in your code:
 
-### Method 1
+### Method 1 - Vector of Pairs
 
 ```text
 vector<pair<int,string>>
 ```
 
-### Method 2
+### Method 2 - Unordered Map (Hashing)
 
 ```text
 unordered_map<int,string>

@@ -63,5 +63,3 @@ public:
         return count == 0;
     }
 };
-
-notes of this question considering both solution 
