@@ -1,8 +1,3 @@
-Input: x = 4
-Output: 2
-Explanation: The square root of 4 is 2, so we return 2.
-
-
 class Solution {
 public:
 long long int binarysearch(int n){ // long long isliye used kiya hu squrea m integer ki range se bahar chala jta
