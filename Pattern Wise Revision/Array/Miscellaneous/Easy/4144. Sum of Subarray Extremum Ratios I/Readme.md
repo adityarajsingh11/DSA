@@ -16,11 +16,14 @@ For every possible subarray:
 
 - Find the maximum element (`mx`).
 - Find the minimum element (`mn`).
-- Calculate the extremum ratio:
+- Calculate the extremum ratio.
 
-\[
-Ratio = \frac{mx}{mn}
-\]
+**Formula:**
+
+```text
+Ratio = Maximum / Minimum
+      = mx / mn
+```
 
 The division must be performed exactly without rounding.
 
@@ -33,6 +36,7 @@ Return the sum of extremum ratios of all possible subarrays.
 ### Example 1
 
 **Input:**
+
 ```cpp
 nums = [1, 3, 2];
 ```
@@ -40,7 +44,7 @@ nums = [1, 3, 2];
 All possible subarrays:
 
 | Subarray | Maximum | Minimum | Ratio |
-|---|---:|---:|---:|
+|:---|---:|---:|---:|
 | [1] | 1 | 1 | 1 |
 | [1, 3] | 3 | 1 | 3 |
 | [1, 3, 2] | 3 | 1 | 3 |
@@ -58,12 +62,13 @@ Output = 1 + 3 + 3 + 1 + 1.5 + 1
 ### Example 2
 
 **Input:**
+
 ```cpp
 nums = [3, 7];
 ```
 
 | Subarray | Maximum | Minimum | Ratio |
-|---|---:|---:|---:|
+|:---|---:|---:|---:|
 | [3] | 3 | 3 | 1 |
 | [3, 7] | 7 | 3 | 2.33333 |
 | [7] | 7 | 7 | 1 |
@@ -78,6 +83,7 @@ Output = 1 + 2.33333 + 1
 ### Example 3
 
 **Input:**
+
 ```cpp
 nums = [6, 6, 6, 6, 6];
 ```
@@ -94,9 +100,11 @@ Ratio = 6 / 6 = 1
 
 Total number of subarrays:
 
-\[
-\frac{n(n+1)}{2} = \frac{5 \times 6}{2} = 15
-\]
+```text
+n * (n + 1) / 2
+= 5 * 6 / 2
+= 15
+```
 
 Therefore:
 
@@ -259,11 +267,11 @@ nums = [1, 3, 2];
 
 Starting from index `0`:
 
-| New element | Current Subarray | Maximum | Minimum |
-|---|---|---:|---:|
+| New Element | Current Subarray | Maximum | Minimum |
+|:---:|:---|---:|---:|
 | 1 | [1] | 1 | 1 |
-| 3 | [1,3] | 3 | 1 |
-| 2 | [1,3,2] | 3 | 1 |
+| 3 | [1, 3] | 3 | 1 |
+| 2 | [1, 3, 2] | 3 | 1 |
 
 We continuously update maximum and minimum.
 
@@ -515,17 +523,17 @@ Subarray: `[2]`
 ### Final Dry Run Table
 
 | i | j | Subarray | Max | Min | Ratio | Running Sum |
-|---:|---:|---|---:|---:|---:|---:|
+|---:|---:|:---|---:|---:|---:|---:|
 | 0 | 0 | [1] | 1 | 1 | 1 | 1 |
-| 0 | 1 | [1,3] | 3 | 1 | 3 | 4 |
-| 0 | 2 | [1,3,2] | 3 | 1 | 3 | 7 |
+| 0 | 1 | [1, 3] | 3 | 1 | 3 | 4 |
+| 0 | 2 | [1, 3, 2] | 3 | 1 | 3 | 7 |
 | 1 | 1 | [3] | 3 | 3 | 1 | 8 |
-| 1 | 2 | [3,2] | 3 | 2 | 1.5 | 9.5 |
+| 1 | 2 | [3, 2] | 3 | 2 | 1.5 | 9.5 |
 | 2 | 2 | [2] | 2 | 2 | 1 | 10.5 |
 
 **Final Output:**
 
-```cpp
+```text
 10.50000
 ```
 
@@ -534,7 +542,7 @@ Subarray: `[2]`
 # Why Is the Optimized Approach Better?
 
 | Brute Force | Optimized |
-|---|---|
+|:---|:---|
 | Uses 3 nested loops | Uses 2 nested loops |
 | Recalculates max and min for every subarray | Maintains max and min |
 | Repeated traversal | Single traversal per starting index |
@@ -554,9 +562,10 @@ nums = [5];
 
 Only one subarray exists.
 
+```text
 Ratio = 5 / 5 = 1
-
-Output: `1.0`
+Output = 1.0
+```
 
 ### 2. All Elements Equal
 
@@ -568,9 +577,9 @@ Every ratio is 1.
 
 Number of subarrays:
 
-\[
-\frac{3 \times 4}{2} = 6
-\]
+```text
+3 * 4 / 2 = 6
+```
 
 Output: `6.0`
 
@@ -583,7 +592,7 @@ nums = [3, 7];
 Ratios:
 
 - `[3]` = 1
-- `[3,7]` = 7/3
+- `[3, 7]` = 7 / 3
 - `[7]` = 1
 
 Output: `4.33333`
@@ -595,31 +604,23 @@ Output: `4.33333`
 ### Brute Force Approach
 
 | Operation | Complexity |
-|---|---|
+|:---|:---|
 | Starting index | O(n) |
 | Ending index | O(n) |
 | Finding max and min | O(n) |
 
-Overall:
+**Overall Time Complexity: O(n³)**
 
-\[
-O(n^3)
-\]
-
-Space Complexity: O(1)
+**Space Complexity: O(1)**
 
 ### Optimized Approach
 
 | Operation | Complexity |
-|---|---|
+|:---|:---|
 | Starting index | O(n) |
 | Ending index | O(n) |
 | Updating max and min | O(1) |
 
-Overall:
+**Overall Time Complexity: O(n²)**
 
-\[
-O(n^2)
-\]
-
-Space Complexity: O(1)
+**Space Complexity: O(1)**
